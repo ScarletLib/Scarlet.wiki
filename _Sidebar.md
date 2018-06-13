@@ -1,1 +1,1 @@
-<img alt="Scarlet Logo" src="_Logo/ScarletLogo.png" width="192">
+[[https://raw.githubusercontent.com/huskyroboticsteam/Scarlet/master/_Logo/ScarletLogo.png|alt=Logo|height=128px]]
