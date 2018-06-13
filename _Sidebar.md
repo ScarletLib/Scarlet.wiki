@@ -6,4 +6,8 @@
 Developers: [CaiB](https://github.com/CaiB), [Baldstrom](https://github.com/Baldstrom)
 
 **Sections:**  
-(Put sections here)
+[Home](https://github.com/huskyroboticsteam/Scarlet/wiki)  
+[Common Issues](https://github.com/huskyroboticsteam/Scarlet/wiki/Common-Issues)  
+[Getting Started](https://github.com/huskyroboticsteam/Scarlet/wiki/Getting-Started)  
+[Logging](https://github.com/huskyroboticsteam/Scarlet/wiki/Logging)  
+[Networking](https://github.com/huskyroboticsteam/Scarlet/wiki/Networking)
