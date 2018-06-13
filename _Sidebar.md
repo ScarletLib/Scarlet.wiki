@@ -1,1 +1,1 @@
-Testing custom sidebar!
+<img alt="Scarlet Logo" src="_Logo/ScarletLogo.png" width="192">
