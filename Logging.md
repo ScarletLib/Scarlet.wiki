@@ -2,11 +2,11 @@ For very quick debugging, when you don't feel like bringing out the debugger, yo
 
 To avoid this, we made a nice logging system. The purpose is that you write debug output into your code in logical places, and then you simply only turn on that output when you need it. This requires two things to work correctly:
 
-**Preparation:**
+### Preparation
 Before sending messages to the log, you'll need to initialize it by calling this function:  
 `Log.Begin();`
 
-**Setting the output destination:**
+### Setting the output destination
 This sets the destination of the logging output. Either to a file or to a console.  
 The file name will be the date and ".log" like `YYYY-MM-DD-HH-MM-SS.log`  
 `Log.Destination = WriteDestination.CONSOLE` (Default)
@@ -17,7 +17,7 @@ The file name will be the date and ".log" like `YYYY-MM-DD-HH-MM-SS.log`
 |FILE|Writes logging info to a file only|
 |CONSOLE|Writes logging to the console only|
 
-**Sending messages to the log:**
+### Sending messages to the log
 When outputting a statement, variable, or data, use this:  
 `Log.Output(Log.Severity.<Severity>, Log.Source.<Source>, "Your output here");`
 
@@ -43,7 +43,7 @@ SUBSYSTEM|Messages that come from subsystem handlers, that don't fit into an abo
 HARDWAREIO|Anything that directly interfaces with hardware, like communications buses
 OTHER|For anything that doesn't have a place. Find yourself using this often? Feel free to suggest another source!
 
-**Setting Output:**
+### Setting Output
 Now that you have log output in all the relevant places, how do you configure the logger to output only what you want?  
 Remember back in Getting Started we set up the logger? That's where you need to configure output (it can also be changed during runtime, so you can have it dynamically change if you'd like, but this may be confusing).  
 Set these two values accordingly:  
@@ -60,7 +60,7 @@ or
 
 Please note: `WARNING`, `ERROR`, and `FATAL` messages will always be output from any system, regardless of these settings. They are meant to switch `DEBUG` or `INFORMATION` output on/off for specific systems to help with debugging.
 
-**Exceptions:**  
+### Exceptions
 When you encounter an Exception in your code, we recommend that you output a log message with `WARNING`, `ERROR`, or `FATAL` (depending on how serious this error is), along with a message describing when the error occurred. Right after, you should output the Exception & stack trace using `Log.Exception()`. Here's a code snippet showing how this is intended to be done:
 
     try
@@ -73,7 +73,20 @@ When you encounter an Exception in your code, we recommend that you output a log
         Log.Exception(Log.Source.GUI, Exc);
     }
 
-**Errors:**  
+### Trace Logging
+This is meant for outputting very detailed messages about a single instance of something, that would create too much noise if `DEBUG` were used. This usually includes raw communications data, calibration values, and detailed execution information inside a component.
+
+To turn this on within a Scarlet component, simply set `<Part>.TraceLogging = true;`. All parts inheriting from `ISensor`, `IMotor`, and `ISubsystem` are required to implement this, and some other parts/systems do as well.
+
+To implement this in your own system, simply add a property to your class, as such:  
+`public bool TraceLogging { get; set; }`  
+Then, to output:  
+`if (this.TraceLogging) { Log.Trace(this, "Your message"); }`  
+You must have it configurable via this property, and it must default to `false`. Make sure to include the `if` in the output line, otherwise you will always get output.
+
+Trace output shows up in the console with the originating class name and a unique instance ID (the value of the number does not mean anything, but it can be used to differentiate between two instances of the same class). It is output regardless of output level.
+
+### Errors
 This is meant for when a specific, predictable error occurs that you are sending back to base. In our system, we defined a list of common errors that would get sent back and shown to the operator. The error code contains both the error, and the origin system, so you only need to call this:  
 `Log.Error(0x0403);`  
 This will output the error to the console. Sending the error packet is done separately.
