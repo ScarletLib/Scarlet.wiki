@@ -43,4 +43,4 @@ Where `LPFk` (a `double`) is the low pass filter time constant, which can be tho
 * `bool IsSteadyState();`
      - Returns whether or not the filter is in a steady state. In this case, if the difference between the last output and the current output is less than or equal to the `SteadyStateEpsilon` supplied in the constructor, the filter is considered to be in a steady state.
 * `T GetOutput()`
-     - Returns the computed average of the inputs to the filter
+     - Returns the output computed by the filter
