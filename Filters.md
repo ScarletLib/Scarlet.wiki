@@ -2,7 +2,7 @@ In Scarlet, we provide a few options for input/output filters; as of now we have
 * Average Filter (computes a rolling average of inputs)
 * Low Pass Filter (filters out high-frequency components of an input signal)
 
-All of our filters are dynamically typed, but numeric typing is enforced upon construction.
+Our filters work with any numeric type.
 
 ***
 
