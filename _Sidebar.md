@@ -15,15 +15,12 @@ Developers: [CaiB](https://github.com/CaiB), [Baldstrom](https://github.com/Bald
 [Hardware I/O](https://github.com/huskyroboticsteam/Scarlet/wiki/Hardware-IO)
 - [BeagleBone Black](https://github.com/huskyroboticsteam/Scarlet/wiki/Hardware-IO:-BeagleBone-Black)
 - Raspberry Pi
+- GPIO: Using | For Beginners
+- PWM: Using | For Beginners
+- ADC: Using | For Beginners
+- I2C: [Using](https://github.com/huskyroboticsteam/Scarlet/wiki/Using-I2C) | [For Beginners](https://github.com/huskyroboticsteam/Scarlet/wiki/General-I2C-Tutorial)
+- SPI: Using | For Beginners
+- UART: Using | For Beginners
+- CAN: Using | For Beginners
 
-| | | |
-|---|---|---|
-GPIO | Using | For Beginners
-PWM | Using | For Beginners
-ADC | Using | For Beginners
-I2C | [Using](https://github.com/huskyroboticsteam/Scarlet/wiki/Using-I2C) | [For Beginners](https://github.com/huskyroboticsteam/Scarlet/wiki/General-I2C-Tutorial)
-SPI | Using | For Beginners
-UART | Using | For Beginners
-CAN | Using | For Beginners
-
-RPi Pins / BBB Pins
+Pin Diagrams: RPi | BBB
