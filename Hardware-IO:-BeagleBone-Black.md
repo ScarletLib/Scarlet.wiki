@@ -32,14 +32,14 @@ This method can take a bit of time to complete, as it needs to do quite a bit of
 
 Once this is done, you are ready to initialize GPIOs, ADC lines, sensors, and other items that use the hardware.
 
-## Removal (Danger!)
+## Removal (Danger!) 🛑 
 The big problem with device tree overlays, is that once applied, they cannot be changed, and removing one is problematic at best.  
 Removing a device tree overlay can be done with this method, but read the following warnings before doing so:  
 `BBBPinManager.RemovePinSettings();`
 
 Note that Scarlet does not remove device tree overlays upon exiting. If you edit your code to use a different pin or change how a pin is used, you can try to apply the new overlay on top of the old one, attempt to remove the old one, or (preferably) reboot the BBB first.
 
-**WARNINGS:**
+ ⚠️ **WARNINGS:**
 - Removing a device tree overlay can cause system instability, kernel panic (like a blue screen on Windows), or cause unexpected and undefined behaviour.
 - Removing a device tree overlay that contains SPI or I2C-related settings seems to always cause a kernel panic.
 - The only reliable and supported way to remove a device tree overlay is to reboot the BeagleBone.
