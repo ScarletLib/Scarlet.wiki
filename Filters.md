@@ -7,13 +7,17 @@ Our filters work with any numeric type.
 ***
 
 ### Average Filter
-> An average filter computes a rolling average on a set of inputs.
+> An average filter computes a rolling average or continuous average on a set of inputs.
 
 **Preparation:** Simply construct a filter object (make sure to import `Scarlet.Filters`)
 
 `Average YourFilter = new Average(FilterCount);`
 
-Where `FilterCount` (an `int`) represents the width of the roll. For example, `10` would setup the filter to find the average of the last 10 inputs.
+or to use a continuous average
+
+`Average YourFilter = new Average(null);`
+
+Where `FilterCount` (an `int`) represents the width of the roll. For example, `10` would setup the filter to find the average of the last 10 inputs, setting this to null gets the average of all inputs to the filter (essentially setting `FilterCount` to infinity.
 
 **Usage:**
 * `void Feed(T Input)`
@@ -21,7 +25,7 @@ Where `FilterCount` (an `int`) represents the width of the roll. For example, `1
 * `void Feed(T Input, T Rate)`
      - Since this filter is not rate-dependent, `rate` is ignored, so this is the same operation as `Feed(T input)`
 * `bool IsSteadyState()`
-     - Returns whether or not the filter is in a steady state. In this case, if the output has been the same for `FilterCount` number of cycles, then it is determined to be in a steady state.
+     - Returns whether or not the filter is in a steady state. In this case, if the output has been the same for `FilterCount` number of cycles, then it is determined to be in a steady state. This is always false if `FilterCount` is null.
 * `T GetOutput()`
      - Returns the computed average of the inputs to the filter.
 
