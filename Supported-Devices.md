@@ -46,6 +46,9 @@ Probably other platforms that can run .NET or Mono
 [PCA9685](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Outputs/PCA9685.cs) | PWM | Partially Supported | I2C | 24-1526Hz, 16 channel, 12 bit, [Datasheet Link](https://www.nxp.com/docs/en/data-sheet/PCA9685.pdf)
 
 **Generic Devices:**
-- [Limit Switch](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/LimitSwitch.cs) (`IDigitalIn` with `IInterruptSource` capability)
-- [Potentiometer](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/Potentiometer.cs) (`IAnalogueIn`)
-- [RGB LED](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Outputs/RGBLED.cs) (3x `IPWMOutput`)
+
+| Device | Interface Used |
+|---|---|
+[Limit Switch](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/LimitSwitch.cs) | `IDigitalIn` with `IInterruptSource` capability
+[Potentiometer](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/Potentiometer.cs) | `IAnalogueIn`
+[RGB LED](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Outputs/RGBLED.cs) | 3x `IPWMOutput`
