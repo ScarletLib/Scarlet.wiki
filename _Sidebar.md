@@ -5,12 +5,13 @@
 Pin Diagrams: RPi | BBB  
 Developers: [CaiB](https://github.com/CaiB), [Baldstrom](https://github.com/Baldstrom)
 
-**Sections:**  
+**General Info:**  
 [Home](https://github.com/huskyroboticsteam/Scarlet/wiki)  
 [Common Issues](https://github.com/huskyroboticsteam/Scarlet/wiki/Common-Issues)  
 [Getting Started](https://github.com/huskyroboticsteam/Scarlet/wiki/Getting-Started)  
 [Supported Devices](https://github.com/huskyroboticsteam/Scarlet/wiki/Supported-Devices)
 
+**Sections:**  
 [Logging](https://github.com/huskyroboticsteam/Scarlet/wiki/Logging)  
 [DataLog](https://github.com/huskyroboticsteam/Scarlet/wiki/DataLog)  
 [Filters](https://github.com/huskyroboticsteam/Scarlet/wiki/Filters)  
