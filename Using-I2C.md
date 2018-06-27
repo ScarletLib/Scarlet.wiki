@@ -62,7 +62,7 @@ Here are some handy I2C commands you can run from the command line:
 If you don't have these tools, try installing them with: `sudo apt-get install i2c-tools`
 
 * [`i2cdetect`](https://linux.die.net/man/8/i2cdetect)
-     - This allows you to detect a device on an I2C bus. This is helpful in finding the Pi's internal I2C bus number. For example: `sudo i2cdetect 1` will try to detect bus 1. 
+     - This allows you to detect devices on an I2C bus. This is helpful in finding the Pi's internal I2C bus number. For example: `sudo i2cdetect 1` will try to detect devices on bus 1. If it works, then that's your bus!
 * [`i2cdump`](https://linux.die.net/man/8/i2cdump)
      - This allows you to read registers on an I2C device. For example: `i2cdump -r 0x00-0x10 1 0x48 b` gets registers 0x00 to 0x10 from device 0x48 on bus 1 in 8bit mode (replace b with w for 16b mode)
 * [`i2cset`](https://linux.die.net/man/8/i2cset)
