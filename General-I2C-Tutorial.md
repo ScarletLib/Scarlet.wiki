@@ -20,7 +20,8 @@ In this tutorial, we will be demoing the MPU 6050 device from InvenSense. If you
 
 From that documentation, we know the address (0x68), so let's talk to it!
 
-**Preparation**
+**Preparation:**
+
 The absolute first thing we need to do is setup the I2C bus on the Raspberry Pi or BeagleBone Black by following one of these sets of instructions:
 
 * [BeagleBone Black I2C Setup](https://github.com/huskyroboticsteam/Scarlet/wiki/Using-I2C#usage-on-beaglebone-black)
