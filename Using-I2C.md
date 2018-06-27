@@ -45,7 +45,7 @@ Once that is all set up, we can define the bus as such:
 
 ### Usage on Raspberry Pi
 
-Using I2C on the Raspberry Pi is simpler than the BeagleBone because there is not device tree manipulation to worry about, although you do need to make sure your I2C bus is turned on by following this guide (TODO: Link to other guide). Other than that initialization is as simple as this:
+Using I2C on the Raspberry Pi is simpler than the BeagleBone because there is not device tree manipulation to worry about, although you do need to make sure your I2C bus is turned on by following this [guide](https://learn.sparkfun.com/tutorials/raspberry-pi-spi-and-i2c-tutorial#i2c-on-pi). Other than that initialization is as simple as this:
 
 `II2CBus I2C = new I2CBusPi(BusNum);`
 
