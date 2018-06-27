@@ -10,8 +10,7 @@ Developers: [CaiB](https://github.com/CaiB), [Baldstrom](https://github.com/Bald
 [Common Issues](https://github.com/huskyroboticsteam/Scarlet/wiki/Common-Issues)  
 [Getting Started](https://github.com/huskyroboticsteam/Scarlet/wiki/Getting-Started)  
 [Logging](https://github.com/huskyroboticsteam/Scarlet/wiki/Logging)  
-[Networking](https://github.com/huskyroboticsteam/Scarlet/wiki/Networking)
-
+[Networking](https://github.com/huskyroboticsteam/Scarlet/wiki/Networking)  
 [Hardware I/O:](https://github.com/huskyroboticsteam/Scarlet/wiki/Hardware-IO)  
 \- [BeagleBone Black](https://github.com/huskyroboticsteam/Scarlet/wiki/Hardware-IO:-BeagleBone-Black)  
 \- Raspberry Pi  
