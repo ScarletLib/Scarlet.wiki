@@ -2,7 +2,6 @@
 
 **Quick Links:**  
 [NuGet](https://www.nuget.org/packages/HuskyRobotics.Scarlet/)  
-[Javadoc-style Docs](https://baldstrom.github.io/ScarletDocs/)  
 Developers: [CaiB](https://github.com/CaiB), [Baldstrom](https://github.com/Baldstrom)
 
 **Sections:**  
@@ -15,7 +14,7 @@ Developers: [CaiB](https://github.com/CaiB), [Baldstrom](https://github.com/Bald
 [Hardware I/O:](https://github.com/huskyroboticsteam/Scarlet/wiki/Hardware-IO)  
 \- [BeagleBone Black](https://github.com/huskyroboticsteam/Scarlet/wiki/Hardware-IO:-BeagleBone-Black)  
 \- Raspberry Pi  
-\- Pin Diagrams: RPi | BBB  
+\- **Pin Diagrams: RPi | BBB**  
 \- GPIO: Using | For Beginners  
 \- PWM: Using | For Beginners  
 \- ADC: Using | For Beginners  
