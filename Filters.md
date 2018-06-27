@@ -17,7 +17,7 @@ or to use a continuous average
 
 `Average YourFilter = new Average(null);`
 
-Where `FilterCount` (an `int`) represents the width of the roll. For example, `10` would setup the filter to find the average of the last 10 inputs, setting this to null gets the average of all inputs to the filter (essentially setting `FilterCount` to infinity.
+Where `FilterCount` (an `int`) represents the width of the roll. For example, `10` would setup the filter to find the average of the last 10 inputs, setting this to null gets the average of all inputs to the filter (essentially setting `FilterCount` to infinity.)
 
 **Usage:**
 * `void Feed(T Input)`
