@@ -16,13 +16,83 @@ I2C is generally an easy protocol to deal with; this tutorial should do a decent
 
 To be clear, this is not the way you should talk to a device with Scarlet. To make a new device, please refer to the documentation here. (TODO: Link this documentation)
 
-n this tutorial, we will be demoing the MPU 6050 device from InvenSense. If you haven't already, please review the MPU 6050 Notes below [(here)](#mpu-6050-notes). We go over some critical details including determining the device address and documentation details.
+In this tutorial, we will be demoing the MPU 6050 device from InvenSense. If you haven't already, please review the MPU 6050 Notes below [(here)](#mpu-6050-notes). We go over some critical details including determining the device address and documentation details.
 
-So now that we know the address (0x68), let's talk to it. 
+From that documentation, we know the address (0x68), so let's talk to it!
 
-We can write and read from any registers we want. Let's read the X coordinate acceleration from this MPU
-On page 7 of the register document of the MPU, we see that ACCEL_XOUT_H and ACCEL_XOUT_L are registers 59 and 60 respectively (or 0x3B and 0x3C). The "_H" register stores the "HIGH" bits and the "_L" register defines the least significant bits (because the device gives us a 16bit number and the registers are only 8bits wide, they needed two of them to store this data). Now there are two ways to approach this, we will go through both.
+**Preparation**
+The absolute first thing we need to do is setup the I2C bus on the Raspberry Pi or BeagleBone Black by following one of these sets of instructions:
 
+* [BeagleBone Black I2C Setup](https://github.com/huskyroboticsteam/Scarlet/wiki/Using-I2C#usage-on-beaglebone-black)
+* [Raspberry Pi I2C Setup (Easier)](https://github.com/huskyroboticsteam/Scarlet/wiki/Using-I2C#usage-on-raspberry-pi)
+
+Now that we have a bus setup, we can write and read from any registers we want! Let's read the x-coordinate acceleration from this MPU.
+
+On page 7 of the [register document](https://www.invensense.com/wp-content/uploads/2015/02/MPU-6000-Register-Map1.pdf) of the MPU, we see that ACCEL_XOUT_H and ACCEL_XOUT_L are registers 59 and 60 respectively (or 0x3B and 0x3C). The "_H" register stores the "HIGH" bits and the "_L" register defines the "LOW" or least significant bits (because the device gives us a 16bit number and the registers are only 8bits wide, they needed two of them to store this data). Now there are two ways to approach this, we will go through both.
+
+**Method 1: Read both registers (beginner)**
+
+This is the most straightforward approach, but not the most efficient, i.e. there are more lines of code. There are ways to make this code cleaner for certain, but since this approach is meant for beginners this is supposed to be as simple as possible. If you are confused, don't be discouraged, we chose an example of a device that was fairly complicated to deal with, so that we can have a more in-depth discussion about I2C.
+
+Let's initialize an integer to store our final data
+
+`int RawAccelXData = 0;`
+
+Our I2C read method takes in a buffer so it can write to it. After we call the Read() method, this array will be filled with the returned data.
+
+`byte[] ByteBuffer = new byte[1];`
+
+This will read the 0x3B register on our device (0x68) into our ByteBuffer. Fairly straightforward.
+
+`ByteBuffer = I2C1.ReadRegister(0x68, 0x3B, 1);`
+
+Let's convert our received byte into an int and store what we got into our final data
+
+`RawAccelXData = (int)ByteBuffer[0];`
+
+Now we do another read, this time on the next register (0x3C)
+
+`ByteBuffer = I2C1.ReadRegister(0x68, 0x3C, 1);`
+
+Now we'll do this:
+
+`RawAccelXData = RawAccelXData << 8;`
+
+This is where things may get a little bit weird if you have never worked with bits before. This is a bitwise operator called a left shift, basically it moves all of the binary data into our int over to the left by 8 spots (essentially making it 16 bits, but the Integer type in C# is 32 bits- the rest are just zeros). It's just like in base ten if we multiply a number by 100000000, since it has 8 zeros all the original digits will move to the left 8 spots. But in binary instead of powers of 10, we need to multiply by powers of 2. 100000000 = 108 so it makes sense then that instead of using the left shift operator I could have just multiplied by 256. Try it if you don't believe me!
+
+After that, we will have to do this:
+
+`RawAccelXData = RawAccelXData | (int)ByteBuffer[0];`
+
+Another weird bitwise operator, this one is almost a logical OR if you haven't noticed. Which is no coincidence since it's a called a bitwise OR. In basic terms what this does is it takes every bit in RawAccelXData and the corresponding bit in ByteBuffer, turns them into booleans, compares them with a logical OR gate, then the corresponding bit in the new number (in this case it's being assigned back to RawAccelXData)  is the result of that logical OR (1 if true, 0 if false). This is a trick Engineers use to combine numbers together. Really we cannot do this explanation much justice here, take a look at [this](https://msdn.microsoft.com/en-us/library/17zwb64t.aspx) for more detailed information. If you still don't understand how this works, get a pen and paper make up two 8-bit binary numbers left shift one of them over by 8 (making it 16 bits long) then OR against the other. You'll see!
+
+But you'll notice that this raw value doesn't mean much, this is due to the configuration of the accelerometer sensitivity. Take a look at page 29 of that Register specification sheet for more information. This number won't do anything until you divide it be some constant, by default 16384. So to get the acceleration, use this:
+
+`double ACCEL_Gs = RawAccelXData / (double)16384;`
+
+**Method 2: Read one register (intermediate)**
+
+Instead of reading just one register at a time, we can actually read two, since the I2C device will just continue reading onto the next register (like the registers are all side by side and we just scan them). To do this, all we have to do is supply a byte[] buffer with length two. Theoretically we can go as far as we want with this, we could even scan them all if we have a big enough buffer.
+
+Let's define an integer to store our final data.
+
+`int RawAccelXData = 0;`
+
+We need to construct a buffer for the data to be read into. Once we call our Read() method, this will be filled with the data.
+
+`byte[] ByteBuffer = new byte[2];`
+
+So let's read the FIRST register (so it will read into the second) and fill the buffer.
+
+`ByteBuffer = I2C1.ReadRegister(0x68, 0x3B, 2);`
+
+Now we can take our MSB data, left shift it by 8 and then OR against the LSB data to get our raw output
+
+`RawAccelXData = (ByteBuffer[0] << 8) | ByteBuffer[1];`
+
+The last paragraph of the Beginner lesson explains this process, please take a look if interested.
+
+`double ACCEL_Gs = RawAccelXData / (double)16384;`
 
 ***
 
@@ -40,7 +110,7 @@ In some devices, you can only talk to the device itself (i.e. you can just write
 
 How is it possible that a device has a bunch of onboard devices on the same I2C bus? How does that work?
 
-Good question. It is all handled in the backend of Scarlet and by most I2C libraries, so if you are not worried about understanding this throuroughly you can skip through the rest.
+Good question. It is all handled in the back end of Scarlet and by most I2C libraries, so if you are not worried about understanding this thoroughly you can skip through the rest.
 
 Those "onboard devices" are not visible to the main I2C bus they are only onboard, so when we talk to the device we need to tell it what register we are trying to deal with. To handle this, the standard is to begin an I2C communication with a register. We must write, to the device, one byte that tells the system which register to access. Then either write the data right after that transmission, or start a read command with the device. Below is a link, I recommend taking a look at page 7 if you are still confused (as you likely are if this is your first experience with I2C).
 
