@@ -22,16 +22,30 @@ Scarlet supports I2C usage on the Beaglebone Black and Raspberry Pi, but all I2C
 
 ### Usage on BeagleBone Black
 
+Since we have to deal with the device tree on the BeagleBone, there are a few steps we have to take to initialize an I2C bus.
+
+As described [here](https://github.com/huskyroboticsteam/Scarlet/wiki/Hardware-IO:-BeagleBone-Black), we need to initialize the BeagleBone before using any IO.
+
+`BeagleBone.Initialize(SystemMode.DEFAULT, true);` for example.
+
+Then we will need to set the pins for the I2C bus, check out this chart for help choosing pins. For example, we will use pins `P9_17` and `P9_26`, which are on I2C Bus number 1.
+
+`BBBPinManager.AddMappingsI2C(BBBPin.P9_17, BBBPin.P9_26);`
+
+After adding all mappings for every IO device you intend to use we can apply the pin settings per the [same IO guide listed above](https://github.com/huskyroboticsteam/Scarlet/wiki/Hardware-IO:-BeagleBone-Black).
+
+`BBBPinManager.ApplyPinSettings(. . .);`
+
+Once that is all set up, we can define the bus as such:
+
+`II2CBus I2C1 = I2CBBB.I2CBus1` (since the pins we defined are on bus number 1)
+
 ***
 
 ### Usage on Raspberry Pi
 
-Using I2C on the Raspberry Pi is simpler than the BeagleBone because there is not device tree manipulation to worry about. Initialization is as simple as this:
+Using I2C on the Raspberry Pi is simpler than the BeagleBone because there is not device tree manipulation to worry about, although you do need to make sure your I2C bus is turned on by following this guide (TODO: Link to other guide). Other than that initialization is as simple as this:
 
 `II2CBus I2C = new I2CBusPi(BusNum);`
 
-Where `BusNum` is the I2C bus number for your Raspberry Pi (typically this is 1, but some older Pi version use 0, to find out for sure, follow this (TODO: Link to other guide)).
-
-Also, be warned, you should also make sure your I2C bus is turned on by following this guide (TODO: Link to other guide).
-
-
+Where `BusNum` (an `int`) is the I2C bus number for your Raspberry Pi (typically this is 1, but some older Pi version use 0, to find out for sure, follow this (TODO: Link to other guide)).
