@@ -59,6 +59,8 @@ _Be sure to only construct one I2C bus on the Pi otherwise thread safety goes aw
 
 Here are some handy I2C commands you can run from the command line:
 
+If you don't have these tools, try installing them with: `sudo apt-get install i2c-tools`
+
 * [`i2cdetect`](https://linux.die.net/man/8/i2cdetect)
      - This allows you to detect a device on an I2C bus. This is helpful in finding the Pi's internal I2C bus number. For example: `sudo i2cdetect 1` will try to detect bus 1. 
 * [`i2cdump`](https://linux.die.net/man/8/i2cdump)
