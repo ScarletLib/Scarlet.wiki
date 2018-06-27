@@ -51,6 +51,7 @@ Using I2C on the Raspberry Pi is simpler than the BeagleBone because there is no
 
 Where `BusNum` (an `int`) is the I2C bus number for your Raspberry Pi (typically this is 1, but some older Pi version use 0, to find out for sure, you can use `i2cdetect`, described in "Tips and Troubleshooting" below).
 
+_Be sure to only construct one I2C bus on the Pi otherwise thread safety goes away_
 
 ***
 
