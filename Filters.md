@@ -5,7 +5,7 @@ In Scarlet, we provide a few options for input/output filters; as of now we have
 All of our filters are dynamically typed, but numeric typing is enforced upon construction.
 
 ### Average Filter
-> An average filter computes rolling average on a set of inputs.
+> An average filter computes a rolling average on a set of inputs.
 
 **Preparation:** Simply construct a filter object (make sure to import `Scarlet.Filters`)
 
