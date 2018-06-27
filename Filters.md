@@ -23,6 +23,8 @@ Where `FilterCount` (an `int`) represents the width of the roll. For example, `1
 * `T GetOutput()`
      - Returns the computed average of the inputs to the filter.
 
+***
+
 ### Low Pass Filter
 > A low pass filter rejects high frequency components of an input signal. This can sound more complicated than it actually is, for more information this guide is pretty helpful: https://www.electronics-tutorials.ws/filter/filter_2.html. 
 
