@@ -24,7 +24,7 @@ From that documentation, we know the address (0x68), so let's talk to it!
 The absolute first thing we need to do is setup the I2C bus on the Raspberry Pi or BeagleBone Black by following one of these sets of instructions:
 
 * [BeagleBone Black I2C Setup](https://github.com/huskyroboticsteam/Scarlet/wiki/Using-I2C#usage-on-beaglebone-black)
-* [Raspberry Pi I2C Setup (Easier)](https://github.com/huskyroboticsteam/Scarlet/wiki/Using-I2C#usage-on-raspberry-pi)
+* [Raspberry Pi I2C Setup](https://github.com/huskyroboticsteam/Scarlet/wiki/Using-I2C#usage-on-raspberry-pi) (Easier)
 
 Now that we have a bus setup, we can write and read from any registers we want! Let's read the x-coordinate acceleration from this MPU.
 
