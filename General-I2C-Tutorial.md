@@ -13,7 +13,16 @@ I2C is generally an easy protocol to deal with; this tutorial should do a decent
 ***
 
 ### Talking to the device
+
 To be clear, this is not the way you should talk to a device with Scarlet. To make a new device, please refer to the documentation here. (TODO: Link this documentation)
+
+n this tutorial, we will be demoing the MPU 6050 device from InvenSense. If you haven't already, please review the MPU 6050 Notes below [(here)](#mpu-6050-notes). We go over some critical details including determining the device address and documentation details.
+
+So now that we know the address (0x68), let's talk to it. 
+
+We can write and read from any registers we want. Let's read the X coordinate acceleration from this MPU
+On page 7 of the register document of the MPU, we see that ACCEL_XOUT_H and ACCEL_XOUT_L are registers 59 and 60 respectively (or 0x3B and 0x3C). The "_H" register stores the "HIGH" bits and the "_L" register defines the least significant bits (because the device gives us a 16bit number and the registers are only 8bits wide, they needed two of them to store this data). Now there are two ways to approach this, we will go through both.
+
 
 ***
 
