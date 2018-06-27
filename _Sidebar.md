@@ -9,8 +9,11 @@ Developers: [CaiB](https://github.com/CaiB), [Baldstrom](https://github.com/Bald
 [Home](https://github.com/huskyroboticsteam/Scarlet/wiki)  
 [Common Issues](https://github.com/huskyroboticsteam/Scarlet/wiki/Common-Issues)  
 [Getting Started](https://github.com/huskyroboticsteam/Scarlet/wiki/Getting-Started)  
+[Supported Devices](https://github.com/huskyroboticsteam/Scarlet/wiki/Supported-Devices)
+
 [Logging](https://github.com/huskyroboticsteam/Scarlet/wiki/Logging)  
-[Networking](https://github.com/huskyroboticsteam/Scarlet/wiki/Networking)  
+[DataLog](https://github.com/huskyroboticsteam/Scarlet/wiki/DataLog)  
+[Filters](https://github.com/huskyroboticsteam/Scarlet/wiki/Filters)  
 [Hardware I/O:](https://github.com/huskyroboticsteam/Scarlet/wiki/Hardware-IO)  
 \- [BeagleBone Black](https://github.com/huskyroboticsteam/Scarlet/wiki/Hardware-IO:-BeagleBone-Black)  
 \- Raspberry Pi  
@@ -22,3 +25,5 @@ Developers: [CaiB](https://github.com/CaiB), [Baldstrom](https://github.com/Bald
 \- SPI: Using | For Beginners  
 \- UART: Using | For Beginners  
 \- CAN: Using | For Beginners  
+[Networking](https://github.com/huskyroboticsteam/Scarlet/wiki/Networking)  
+[StateStore](https://github.com/huskyroboticsteam/Scarlet/wiki/StateStore)
