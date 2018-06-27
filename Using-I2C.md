@@ -49,3 +49,7 @@ Using I2C on the Raspberry Pi is simpler than the BeagleBone because there is no
 `II2CBus I2C = new I2CBusPi(BusNum);`
 
 Where `BusNum` (an `int`) is the I2C bus number for your Raspberry Pi (typically this is 1, but some older Pi version use 0, to find out for sure, follow this (TODO: Link to other guide)).
+
+
+***
+### Tips and Troubleshooting
