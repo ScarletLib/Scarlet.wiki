@@ -11,7 +11,7 @@ Our filters work with any numeric type.
 
 **Preparation:** Simply construct a filter object (make sure to import `Scarlet.Filters`)
 
-`Average YourFilter = new Average(FilterCount)`
+`Average YourFilter = new Average(FilterCount);`
 
 Where `FilterCount` (an `int`) represents the width of the roll. For example, `10` would setup the filter to find the average of the last 10 inputs.
 
