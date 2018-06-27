@@ -20,10 +20,18 @@ Scarlet supports I2C usage on the Beaglebone Black and Raspberry Pi, but all I2C
 
 ***
 
-### Usage on Raspberry Pi
-
-
+### Usage on BeagleBone Black
 
 ***
 
-### Usage on BeagleBone Black
+### Usage on Raspberry Pi
+
+Using I2C on the Raspberry Pi is simpler than the BeagleBone because there is not device tree manipulation to worry about. Initialization is as simple as this:
+
+`II2CBus I2C = new I2CBusPi(BusNum);`
+
+Where `BusNum` is the I2C bus number for your Raspberry Pi (typically this is 1, but some older Pi version use 0, to find out for sure, follow this (TODO: Link to other guide)).
+
+Also, be warned, you should also make sure your I2C bus is turned on by following this guide (TODO: Link to other guide).
+
+
