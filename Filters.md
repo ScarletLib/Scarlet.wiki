@@ -11,7 +11,7 @@ All of our filters are dynamically typed, but numeric typing is enforced upon co
 
 `Average YourFilter = new Average(FilterCount);`
 
-Where `FilterCount` (an `int`) represents the width of the roll. For example, `10` would setup the filter to find the average of the last 10 inputs
+Where `FilterCount` (an `int`) represents the width of the roll. For example, `10` would setup the filter to find the average of the last 10 inputs.
 
 **Usage:**
 * `void Feed(T Input);`
@@ -21,7 +21,7 @@ Where `FilterCount` (an `int`) represents the width of the roll. For example, `1
 * `bool IsSteadyState();`
      - Returns whether or not the filter is in a steady state. In this case, if the output has been the same for `FilterCount` number of cycles, then it is determined to be in a steady state.
 * `T GetOutput()`
-     - Returns the computed average of the inputs to the filter
+     - Returns the computed average of the inputs to the filter.
 
 ### Low Pass Filter
 > A low pass filter rejects high frequency components of an input signal. This can sound more complicated than it actually is, for more information this guide is pretty helpful: https://www.electronics-tutorials.ws/filter/filter_2.html. 
@@ -39,8 +39,8 @@ Where `LPFk` (a `double`) is the low pass filter time constant, which can be tho
 * `void Feed(T Input);`
      - Use this method to feed an input into the filter, the output will be calculated and updated depending on the input value.
 * `void Feed(T Input, T Rate);`
-     - Since this filter is not rate-dependent, `rate` is ignored, so this is the same operation as `Feed(T input);`
+     - Since this filter is not rate-dependent, `rate` is ignored, so this is the same operation as `Feed(T input);`.
 * `bool IsSteadyState();`
      - Returns whether or not the filter is in a steady state. In this case, if the difference between the last output and the current output is less than or equal to the `SteadyStateEpsilon` supplied in the constructor, the filter is considered to be in a steady state.
 * `T GetOutput()`
-     - Returns the output computed by the filter
+     - Returns the output computed by the filter.
