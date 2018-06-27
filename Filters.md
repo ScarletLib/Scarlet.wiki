@@ -4,6 +4,8 @@ In Scarlet, we provide a few options for input/output filters; as of now we have
 
 All of our filters are dynamically typed, but numeric typing is enforced upon construction.
 
+***
+
 ### Average Filter
 > An average filter computes a rolling average on a set of inputs.
 
