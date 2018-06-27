@@ -28,9 +28,8 @@ Where `FilterCount` (an `int`) represents the width of the roll. For example, `1
 ***
 
 ### Low Pass Filter
-> A low pass filter rejects high frequency components of an input signal. This can sound more complicated than it actually is, for more information this guide is pretty helpful: https://www.electronics-tutorials.ws/filter/filter_2.html. 
-
-> The step response of a low pass filter is depicted here: https://i.stack.imgur.com/A4710.png, and is a good illustration of why we use them for our motors: they make great ramp-up functions.
+> A low pass filter rejects high frequency components of an input signal. This can sound more complicated than it actually is, for more information [this guide](https://www.electronics-tutorials.ws/filter/filter_2.html) is pretty helpful. 
+> The step response of a low pass filter is depicted [here](https://i.stack.imgur.com/A4710.png), and is a good illustration of why we use them for our motors: they make great ramp-up functions.
 
 **Preparation:** Simply construct a filter object (make sure to import `Scarlet.Filters`)
 
