@@ -14,7 +14,7 @@ Scarlet is a C# robotics library, originally designed for the Husky Robotics' 20
 
 **Getting Started:**
 
-You're already reading the documentation, so you're off to an excellent start. We highly recommend that you use [Visual Studio 2017 Community](https://www.visualstudio.com/downloads/), as we have projects, build configurations, and versions set up to work out of the box. You can then copy the projects and use our Science solution as a reference for setting up your own project. Then, have a look over the next few pages to get an idea of how the library works. Once you're ready to see more, have a look over our code. This library was intended for the science station, so we're using it extensively. You can also reference [Javadoc-style documentation here](https://baldstrom.github.io/ScarletDocs/).
+You're already reading the documentation, so you're off to an excellent start. We highly recommend that you use [Visual Studio 2017 Community](https://www.visualstudio.com/downloads/), as we have projects, build configurations, and versions set up to work out of the box. You can then copy the projects and use our Science solution as a reference for setting up your own project. Then, have a look over the next few pages to get an idea of how the library works. Once you're ready to see more, have a look over our code. This library was intended for the science station, so we're using it extensively.
 
 **Problems?**
 
