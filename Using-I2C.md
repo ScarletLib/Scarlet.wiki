@@ -28,7 +28,9 @@ As described [here](https://github.com/huskyroboticsteam/Scarlet/wiki/Hardware-I
 
 `BeagleBone.Initialize(SystemMode.DEFAULT, true);` for example.
 
-Then we will need to set the pins for the I2C bus, check out this chart (TODO: Link) for help choosing pins. For example, we will use pins `P9_17` and `P9_26`, which are on I2C Bus number 1. _It is important that these pins come from the same bus._
+Then we will need to set the pins for the I2C bus, check out this chart (TODO: Link) for help choosing pins. For example, we will use pins `P9_17` and `P9_26`, which are on I2C Bus number 1. 
+
+_It is important that these pins come from the same bus._
 
 `BBBPinManager.AddMappingsI2C(BBBPin.P9_17, BBBPin.P9_26);`
 
