@@ -43,7 +43,7 @@ Where `LPFk` (a `double`) is the low pass filter time constant, which can be tho
 * `void Feed(T Input)`
      - Use this method to feed an input into the filter, the output will be calculated and updated depending on the input value.
 * `void Feed(T Input, T Rate)`
-     - Since this filter is not rate-dependent, `rate` is ignored, so this is the same operation as `Feed(T input);`.
+     - Since this filter is not rate-dependent, `rate` is ignored, so this is the same operation as `Feed(T input)`.
 * `bool IsSteadyState()`
      - Returns whether or not the filter is in a steady state. In this case, if the difference between the last output and the current output is less than or equal to the `SteadyStateEpsilon` supplied in the constructor, the filter is considered to be in a steady state.
 * `T GetOutput()`
