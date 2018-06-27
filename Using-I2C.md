@@ -34,9 +34,8 @@ _It is important that these pins come from the same bus._
 
 `BBBPinManager.AddMappingsI2C(BBBPin.P9_17, BBBPin.P9_26);`
 
-After adding all mappings for every IO device you intend to use we can apply the pin settings per the [same IO guide listed above](https://github.com/huskyroboticsteam/Scarlet/wiki/Hardware-IO:-BeagleBone-Black).
-
-`BBBPinManager.ApplyPinSettings(. . .);`
+After adding mappings for all I/O pins you want to use in your program, don't forget to apply the pin settings, see the [same IO guide listed above](https://github.com/huskyroboticsteam/Scarlet/wiki/Hardware-IO:-BeagleBone-Black)
+ if this is not clear.
 
 Once that is all set up, we can define the bus as such:
 
