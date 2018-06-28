@@ -26,17 +26,19 @@ Then, as with any other sensor, call `UpdateState()`, and then get the readings 
 
 Here are the options that you can configure:  
 
-| Option | Type | Default | Values | Decription |
-|---|---|---|---|---|
-`HumidityOversampling` | `BME280.Oversampling` | `OS_1x` | `BME280.Oversampling` enum values | Sets oversampling on temperature measurements, determining capture time. This is used to reduce noise.
-`MeasureHumidity` | `bool` | `true` | `true`/`false` | Determines whether humidity measurements are carried out. Turning off unwanted measurements reduces power usage and increases measurement speed.
-`PressureOversampling` | `BME280.Oversampling` | `OS_1x` | `BME280.Oversampling` enum values | Sets oversampling on temperature measurements, determining capture time. This is used to reduce noise.
-`MeasurePressure` | `bool` | `true` | `true`/`false` | Determines whether pressure measurements are carried out. Turning off unwanted measurements reduces power usage and increases measurement speed.
-`TemperatureOversampling` | `BME280.Oversampling` | `OS_1x` | `BME280.Oversampling` enum values | Sets oversampling on temperature measurements, determining capture time. This is used to reduce noise.
-`Mode` | `BME280.Mode` | `NORMAL` | `BME280.Mode` enum values | Chooses if the device takes measurements, and in what manner.
-`StandbyTime` | `BME280.StandbyTime` | `TIME_500us` | `BME280.Oversampling` enum values | The amount of time to wait between measurements in `NORMAL` mode.
-`IIRFilterTimeConstant` | `BME280.FilterCoefficient` | `FILTER_OFF` | `BME280.Oversampling` enum values | How many samples should be averaged for temperature and pressure readings. Used to smooth readings.
-`Use3WireSPI` | `bool` | `false` | `true`/`false` | Whether to use 3-wire SPI mode (usually false).
+| Option | Default | Values | Decription |
+|---|---|---|---|
+`HumidityOversampling` | `OS_1x` | `BME280.Oversampling` enum values | Sets oversampling on temperature measurements, determining capture time. This is used to reduce noise.
+`MeasureHumidity` | `true` | `true`/`false` | Determines whether humidity measurements are carried out. Turning off unwanted measurements reduces power usage and increases measurement speed.
+`PressureOversampling` | `OS_1x` | `BME280.Oversampling` enum values | Sets oversampling on temperature measurements, determining capture time. This is used to reduce noise.
+`MeasurePressure` | `true` | `true`/`false` | Determines whether pressure measurements are carried out. Turning off unwanted measurements reduces power usage and increases measurement speed.
+`TemperatureOversampling` | `OS_1x` | `BME280.Oversampling` enum values | Sets oversampling on temperature measurements, determining capture time. This is used to reduce noise.
+`Mode` | `NORMAL` | `BME280.Mode` enum values | Chooses if the device takes measurements, and in what manner.
+`StandbyTime` | `TIME_500us` | `BME280.Oversampling` enum values | The amount of time to wait between measurements in `NORMAL` mode.
+`IIRFilterTimeConstant` | `FILTER_OFF` | `BME280.Oversampling` enum values | How many samples should be averaged for temperature and pressure readings. Used to smooth readings.
+`Use3WireSPI` | `false` | `true`/`false` | Whether to use 3-wire SPI mode (usually false).
+
+Note that temperature measurement cannot be disabled, as it is required for the other two measurements to work.
 
 ### DataUnit
 Like any sensor, the BME280 outputs DataUnit objects using `GetData()`. Here is the format:
