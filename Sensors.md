@@ -48,3 +48,62 @@ Like any sensor, the BME280 outputs DataUnit objects using `GetData()`. Here is 
 `"Temperature"` | `double` | The air temperature, in 0.01 °C increments.
 `"Pressure"` | `double` | The air pressure, in 1/256 Pa increments. `double.NaN` if pressure measurements are not taken.
 `"Humidity"` | `double` | The air humidity, in 1/1024 %RH increments, from 0.0 to 100.0. `double.NaN` if humidity measurements are not taken.
+
+---
+
+## BNO055  
+Documentation to be added.
+
+### DataUnit
+Like any sensor, the BNO055 outputs DataUnit objects using `GetData()`. Here is the format:
+
+| Name | Type | Meaning |
+|---|---|---|
+`"X"` | `float` | Depends on vector mode
+`"Y"` | `float` | Depends on vector mode
+`"Z"` | `float` | Depends on vector mode
+
+---
+## INA226
+Documentation to be added.
+
+### DataUnit
+Like any sensor, the INA226 outputs DataUnit objects using `GetData()`. Here is the format:
+
+| Name | Type | Meaning |
+|---|---|---|
+`"BusVoltage"` | `double` | The voltage at the bus line (the supply voltage for high-side sensing)
+`"ShuntVoltage"` | `double` | The voltage across the shunt resistor
+`"Current"` | `double` | The calculated current going through the shunt resistor
+`"Power"` | `double` | The calculated power being drawn by the load
+
+---
+## LS7366R
+Documentation to be added.
+
+### DataUnit
+Like any sensor, the LS7366R outputs DataUnit objects using `GetData()`. Here is the format:
+
+| Name | Type | Meaning |
+|---|---|---|
+`"Count"` | `int` | The current diffferential encoder step count since the sensor began reading
+
+---
+## MAX31855
+
+---
+## MPU6050
+
+---
+## MQ135
+
+---
+## MTK3339
+
+---
+## VEML6070
+
+---
+## VH400
+
+---
