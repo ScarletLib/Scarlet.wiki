@@ -1,6 +1,7 @@
 Tip: Quickly find and jump to sensors from the [Supported Devices](https://github.com/huskyroboticsteam/Scarlet/wiki/Supported-Devices) page.
 
 ## BME280
+[Implementation](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/BME280.cs) | [Datasheet](https://ae-bst.resource.bosch.com/media/_tech/media/datasheets/BST-BME280_DS001-12.pdf) | [Adafruit Breakout](https://www.adafruit.com/product/2652)
 
 The BME280 is a high-accuracy air temperature, humidity, and pressure sensor. It uses the I2C or SPI protocols, and is fully supported in Scarlet.
 
@@ -51,7 +52,9 @@ Like any sensor, the BME280 outputs DataUnit objects using `GetData()`. Here is 
 
 ---
 
-## BNO055  
+## BNO055
+[Implementation](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/BNO055.cs) | [Datasheet](https://ae-bst.resource.bosch.com/media/_tech/media/datasheets/BST_BNO055_DS000_14.pdf) | [Adafruit Breakout](https://www.adafruit.com/product/2472)
+
 Documentation to be added.
 
 ### DataUnit
@@ -65,6 +68,8 @@ Like any sensor, the BNO055 outputs DataUnit objects using `GetData()`. Here is 
 
 ---
 ## INA226
+[Implementation](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/INA226.cs) | [Datasheet](http://www.ti.com/lit/ds/symlink/ina226.pdf)
+
 The INA226 is a high- or low-side current shunt monitor. It uses the I2C protocol, and is fully supported in Scarlet.
 
 Usage is very easy, start by constructing an instance:
@@ -87,6 +92,8 @@ Like any sensor, the INA226 outputs DataUnit objects using `GetData()`. Here is 
 
 ---
 ## LS7366R
+[Implementation](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/LS7366R.cs) | [Datasheet](https://cdn.usdigital.com/assets/general/LS7366R.pdf)
+
 The LS7366R is a high-speed dedicated encoder counter. It uses the SPI protocol, and is fully supported in Scarlet.
 
 To start using it, construct an instance:
