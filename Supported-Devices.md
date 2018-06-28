@@ -22,10 +22,10 @@ Probably other platforms that can run .NET or Mono
 
 | Name | Type | Status | Interfaces | Specs |
 |---|---|---|---|---|
-[BME280](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/BME280.cs) | Temperature, Pressure, Humidity | Fully Supported | I2C OR SPI | [Datasheet Link](https://ae-bst.resource.bosch.com/media/_tech/media/datasheets/BST-BME280_DS001-12.pdf)
-[BNO055](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/BNO055.cs) | Absolute Orientation | Partially Supported | I2C | [Datasheet Link](https://ae-bst.resource.bosch.com/media/_tech/media/datasheets/BST_BNO055_DS000_14.pdf)
-[INA226](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/INA226.cs) | DC Current Sensor | Fully Supported | I2C | [Datasheet Link](http://www.ti.com/lit/ds/symlink/ina226.pdf)
-[LS7366R](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/LS7366R.cs) | Encoder Counter | Beta | SPI | [Datasheet Link](https://cdn.usdigital.com/assets/general/LS7366R.pdf)
+[BME280](https://github.com/huskyroboticsteam/Scarlet/wiki/Sensors#bme280) | Temperature, Pressure, Humidity | Fully Supported | I2C OR SPI | [Datasheet Link](https://ae-bst.resource.bosch.com/media/_tech/media/datasheets/BST-BME280_DS001-12.pdf)
+[BNO055](https://github.com/huskyroboticsteam/Scarlet/wiki/Sensors#bno055) | Absolute Orientation | Partially Supported | I2C | [Datasheet Link](https://ae-bst.resource.bosch.com/media/_tech/media/datasheets/BST_BNO055_DS000_14.pdf)
+[INA226](https://github.com/huskyroboticsteam/Scarlet/wiki/Sensors#ina226) | DC Current Sensor | Fully Supported | I2C | [Datasheet Link](http://www.ti.com/lit/ds/symlink/ina226.pdf)
+[LS7366R](https://github.com/huskyroboticsteam/Scarlet/wiki/Sensors#ls7366r) | Encoder Counter | Beta | SPI | [Datasheet Link](https://cdn.usdigital.com/assets/general/LS7366R.pdf)
 [MAX31855](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/MAX31855.cs) | Thermocouple Interface | Fully Supported | SPI | [Datasheet Link](https://datasheets.maximintegrated.com/en/ds/MAX31855.pdf)
 [MPU6050](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/MPU6050.cs) | Accelerometer, Gyroscope | Untested | I2C | [Datasheet Link](https://www.invensense.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf)
 [MQ135](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/MQ135.cs) | Air Pollution | Partially Supported | Analogue | [Datasheet Link](https://www.olimex.com/Products/Components/Sensors/SNS-MQ135/resources/SNS-MQ135.pdf)
