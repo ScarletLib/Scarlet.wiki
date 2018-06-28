@@ -5,11 +5,15 @@ Tip: Quickly find and jump to sensors from the [Supported Devices](https://githu
 The BME280 is a high-accuracy air temperature, humidity, and pressure sensor. It uses the I2C or SPI protocols, and is fully supported in Scarlet.
 
 Create an instance using either of the two constructors:  
-`new BME280(II2CBus I2CBus, byte DeviceAddress)`  
-`new BME280(ISPIBus SPIBus, IDigitalOut ChipSelect)`
+```C#
+new BME280(II2CBus I2CBus, byte DeviceAddress)
+new BME280(ISPIBus SPIBus, IDigitalOut ChipSelect)
+```
 
 Now, you'll need to apply a configuration:  
-`MyBME.Configure();`
+```C#
+MyBME.Configure();
+```
 
 You can also create a custom configuration, and apply that instead:  
 ```C#
