@@ -26,7 +26,7 @@ Then, as with any other sensor, call `UpdateState()`, and then get the readings 
 
 Here are the options that you can configure:  
 
-| Option | Default | Values | Decription |
+| Option | Default | Values | Description |
 |---|---|---|---|
 `HumidityOversampling` | `OS_1x` | `BME280.Oversampling` enum values | Sets oversampling on temperature measurements, determining capture time. This is used to reduce noise.
 `MeasureHumidity` | `true` | `true`/`false` | Determines whether humidity measurements are carried out. Turning off unwanted measurements reduces power usage and increases measurement speed.
@@ -65,7 +65,15 @@ Like any sensor, the BNO055 outputs DataUnit objects using `GetData()`. Here is 
 
 ---
 ## INA226
-Documentation to be added.
+The INA226 is a high- or low-side current shunt monitor. It uses the I2C protocol, and is fully supported in Scarlet.
+
+Usage is very easy, start by constructing an instance:
+```C#
+new INA226(II2CBus Bus, byte DeviceAddress, float MaxCurrent, double Resistor, INA226.AveragingMode Avg = AveragingMode.Last1, INA226.ConversionTime VBusTime = ConversionTime.Time1100us, INA226.ConversionTime VShuntTime = ConversionTime.Time1100us)
+```
+The advanced parameters all have default values that are reasonable. If you have specific requirements, you can tweak them.
+
+Once you have your instance, you're ready to go. Simply call `UpdateState()` to get new readings from the device, then use the `GetBusVoltage()`, `GetShuntVoltage()`, `GetCurrent()`, or `GetPower()` methods to get the data you need.
 
 ### DataUnit
 Like any sensor, the INA226 outputs DataUnit objects using `GetData()`. Here is the format:
@@ -79,31 +87,132 @@ Like any sensor, the INA226 outputs DataUnit objects using `GetData()`. Here is 
 
 ---
 ## LS7366R
-Documentation to be added.
+The LS7366R is a high-speed dedicated encoder counter. It uses the SPI protocol, and is fully supported in Scarlet.
+
+To start using it, construct an instance:
+```C#
+new LS7366R(ISPIBus SPIBus, IDigitalOut SPI_CS)
+```
+
+Then, create and apply a configuration:
+```C#
+LS7366R.Configuration Config = LS7366R.DefaultConfig;
+Config.QuadMode = LS7366R.QuadMode.X1_QUAD;
+MyEncoder.Configure(Config);
+```
+
+You are now ready to get data. Simply call `UpdateState()` to get the newest data from the device, then access the count by getting the `Count` property.
+
+Optionally, you can register for Overflow/Underflow events. To do this, implement a method with the required signature, or expand an existing event handler, then register it:
+```C#
+public void EncoderOverflowTriggered(object sender, LS7366R.OverflowEvent eventData)
+{
+    bool WasOver = eventData.Overflow;
+    bool WasUnder = eventData.Underflow;
+    ...
+}
+
+MyEncoder.OverflowOccured += this.EncoderOverflowTriggered;
+```
+
+If you want to enable/disable counting without re-sending the entire configuration, you can do so by using `EnableCount(bool Enable)`.
+
+Here are the configuration options:
+
+| Option | Default | Values | Description |
+|---|---|---|---|
+`QuadMode` | `NON_QUAD` | `LS7366R.QuadMode` enum values | Determines the type of encoder that the device is expecting. If this is not set correctly, you will get no or incorrect readings. Check the specifications of the connected encoder for this information. If you are not sure, `X1_QUAD` is a good guess.
+`CountMode` | `FREE_RUNNING` | `LS7366R.CountMode` enum values | This is a bit complex, so you'll want to look in the [LS7366R datasheet](https://cdn.usdigital.com/assets/general/LS7366R.pdf) (page 4, MDR0 section) to understand the modes.
+`IndexConfig` | `DISABLE` | `LS7366R.IndexConfig` enum values | This is a bit complex, so you'll want to look in the [LS7366R datasheet](https://cdn.usdigital.com/assets/general/LS7366R.pdf) (page 4, MDR0 section) to understand the modes.
+`CounterMode` | `BYTE_4` | `LS7366R.CounterMode` enum values | The number of bytes to use for the counter data
+`CountEnable` | `true` | `true`/`false` | Whether to count incoming encoder pulses. If `false`, `Count` will not change.
+`DivideClkBy2` | `false` | `true`/`false` | ?
+`SynchronousIndex` | `false` | `true`/`false` | ?
+`FlagOnIDX` | `false` | `true`/`false` | Whether to put Index state into STR register
+`FlagOnCMP` | `false` | `true`/`false` | Whether to put Compare (Counter = DTR) state into STR register
+`FlagOnBW` | `false` | `true`/`false` | Whether to put Borrow (Counter underflow) state into STR register
+`FlagOnCY` | `false` | `true`/`false` | Whether to put Carry (Counter overflow) state into STR register
 
 ### DataUnit
 Like any sensor, the LS7366R outputs DataUnit objects using `GetData()`. Here is the format:
 
 | Name | Type | Meaning |
 |---|---|---|
-`"Count"` | `int` | The current diffferential encoder step count since the sensor began reading
+`"Count"` | `int` | The current differential encoder step count since the sensor began reading
 
 ---
 ## MAX31855
+Documentation to be added.
+
+### DataUnit
+Like any sensor, the MAX31855 outputs DataUnit objects using `GetData()`. Here is the format:
+
+| Name | Type | Meaning |
+|---|---|---|
+`"IntTemp"` | `float` | The internal temperature of the sensor itself
+`"ExtTemp"` | `float` | The thermocouple's temperature
+`"Fault"` | `string` | Any faults that are detected
 
 ---
 ## MPU6050
+Documentation to be added.
 
+### DataUnit
+Like any sensor, the MPU6050 outputs DataUnit objects using `GetData()`. Here is the format:
+
+| Name | Type | Meaning |
+|---|---|---|
+`"AccelX"` | `double` | X-direction accelerometer reading
+`"AccelY"` | `double` | Y-direction accelerometer reading
+`"AccelZ"` | `double` | Z-direction accelerometer reading
+`"GyroX"` | `double` | X-direction gyroscope reading
+`"GyroY"` | `double` | Y-direction gyroscope reading
+`"GyroZ"` | `double` | Z-direction gyroscope reading
 ---
 ## MQ135
+Documentation to be added.
+
+### DataUnit
+Like any sensor, the MQ135 outputs DataUnit objects using `GetData()`. Here is the format:
+
+| Name | Type | Meaning |
+|---|---|---|
+`"PPMReadingCal"` | `float` | The air pollutant PPM, using the given calibration parameters
 
 ---
 ## MTK3339
+Documentation to be added.
+
+### DataUnit
+Like any sensor, the MTK3339 outputs DataUnit objects using `GetData()`. Here is the format:
+
+| Name | Type | Meaning |
+|---|---|---|
+`"HasFix"` | `bool` | Currently always true
+`"Lat"` | `float` | Latitude
+`"Lon"` | `float` | Longitude
 
 ---
 ## VEML6070
+Documentation to be added.
+
+### DataUnit
+Like any sensor, the VEML6070 outputs DataUnit objects using `GetData()`. Here is the format:
+
+| Name | Type | Meaning |
+|---|---|---|
+`"UV"` | `int` | UV light reading in μW/cm^2
 
 ---
 ## VH400
+Documentation to be added.
 
+### DataUnit
+Like any sensor, the VH400 outputs DataUnit objects using `GetData()`. Here is the format:
+
+| Name | Type | Meaning |
+|---|---|---|
+`"RawReading"` | `double` | The voltage that the sensor is outputting
+`"Multiplier"` | `double` | The currently set voltage multiplier
+`"VWC%"` | `float` | The soil moisture, in %VWC from 0.0-1.0, or -1 if the input is not valid
 ---
