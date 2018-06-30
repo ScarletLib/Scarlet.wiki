@@ -19,3 +19,45 @@ Scarlet supports GPIO usage on the Beaglebone Black and Raspberry Pi, but all GP
 ### IInterruptSource Interface
 * `void RegisterInterruptHandler(EventHandler<InputInterrupt> Handler, IInterruptType Type)`
   * Registers an interrupt handler. The given method will be called when the selected type of transition occurs, which can be chosen from `FALLING_EDGE`, `RISING_EDGE` or `ANY_EDGE`.
+
+---
+### Usage on BeagleBone Black
+
+To start, you'll need to add a GPIO mapping. The method to do this is `BBBPinManager.AddMappingGPIO`.  
+```C#
+AddMappingGPIO(BBBPin SelectedPin, bool IsOutput, ResistorState Resistor = ResistorState.NONE, bool FastSlew = true)
+```
+* `BBBPin SelectedPin`
+  * The `BBBPin` corresponding to the hardware pin that you want to use [(see this page for a pin diagram)](https://github.com/huskyroboticsteam/Scarlet/wiki/Pin-Diagrams).
+* `bool IsOutput`
+  * Whether this pin will be used for input or output.
+* `ResistorState Resistor`
+  * The pull-up, pull-down, or none options allow you to set a resistor to weakly bias the pin in a certain way, or leave it floating internally. When the input pin is disconnected, it will then default back to this state (for example, if you have a switch connected, and it is open, this sets what you would see on the input). For outputs, this is irrelevant, and will always be set to `NONE`.
+* `bool FastSlew`
+  * Toggles between a fast or slow slew rate (rise- and fall-time). Unless you have specific requirements, just leave this as `true`.
+
+Here's an example of using this:
+
+```C#
+BBBPinManager.AddMappingGPIO(BBBPin.P8_07, true);
+BBBPinManager.AddMappingGPIO(BBBPin.P8_08, false, ResistorState.PULL_DOWN);
+```
+> This prepares the following:  
+P8_07 is prepared for output use, using fast slew mode.  
+P8_08 is prepared for input use, with a pull-down resistor and fast slew mode.
+
+Now, we will construct our input and output objects:
+```C#
+IDigitalOut Output = new DigitalOutBBB(BBBPin.P8_07);
+IDigitalIn Input = new DigitalInBBB(BBBPin.P8_08);
+```
+
+And then we can use them:
+```C#
+Log.Output(Log.Severity.DEBUG, Log.Source.HARDWAREIO, Input.GetInput().ToString());
+
+Output.SetOutput(false);
+Thread.Sleep(1000);
+Output.SetOutput(true);
+```
+> This will read the state of the input and print it to the log, then turn off the output, wait a second, then turn it on.
