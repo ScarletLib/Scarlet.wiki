@@ -30,4 +30,20 @@ After adding mappings for all I/O pins you want to use in your program, don't fo
 
 Once that is all set up, we can define the bus as such:
 
-`ISPIBus SPI1 = SPIBBB.SPIBus0;` (since the pins we defined are on bus number 0)
+`ISPIBus SPI0 = SPIBBB.SPIBus0;` (since the pins we defined are on bus number 0)
+
+After we define the bus, we must define a chip select (which can be any GPIO pin on the Beaglebone) by adding the mapping, then creating the GPIO object:
+
+`BBBPinManager.AddMappingSPI_CS(BBBPin.P9_12);`
+
+`IDigitalOut DeviceSelect = new DigitalOutBBB(BBBPin.P9_12);`
+
+Now you have the required setup to use the SPI busses provided by the Beaglebone!
+
+***
+
+### Usage on Raspberry Pi
+
+Usage on Raspberry Pi is very simple compared to the Beaglebone.
+
+[... to be continued]
