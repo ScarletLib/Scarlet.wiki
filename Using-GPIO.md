@@ -20,6 +20,8 @@ Scarlet supports GPIO usage on the Beaglebone Black and Raspberry Pi, but all GP
 * `void RegisterInterruptHandler(EventHandler<InputInterrupt> Handler, IInterruptType Type)`
   * Registers an interrupt handler. The given method will be called when the selected type of transition occurs, which can be chosen from `FALLING_EDGE`, `RISING_EDGE` or `ANY_EDGE`.
 
+💡 **NOTE:** You cannot assume a class implementing `IDigitalIn` also implements `IInterruptSource`, and vice versa. Check before trying to cast, as not all devices support both functionalities.
+
 ---
 ### Usage on BeagleBone Black
 
