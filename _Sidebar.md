@@ -19,7 +19,7 @@ Developers: [CaiB](https://github.com/CaiB), [Baldstrom](https://github.com/Bald
 \- [BeagleBone Black](https://github.com/huskyroboticsteam/Scarlet/wiki/Hardware-IO:-BeagleBone-Black)  
 \- Raspberry Pi  
 \- Pin Diagrams: RPi | BBB  
-\- GPIO: Using | For Beginners  
+\- GPIO: [Using](https://github.com/huskyroboticsteam/Scarlet/wiki/Using-GPIO) | [For Beginners](https://github.com/huskyroboticsteam/Scarlet/wiki/General-GPIO-Tutorial)  
 \- PWM: Using | For Beginners  
 \- ADC: Using | For Beginners  
 \- I2C: [Using](https://github.com/huskyroboticsteam/Scarlet/wiki/Using-I2C) | [For Beginners](https://github.com/huskyroboticsteam/Scarlet/wiki/General-I2C-Tutorial)  
