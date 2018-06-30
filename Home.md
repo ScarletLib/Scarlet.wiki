@@ -2,7 +2,7 @@
 
 ### Currently, documentation is still mainly in the OneNote notebook. We're in the process of moving things over.
 
-Scarlet is a C# robotics library, originally designed for the Husky Robotics' 2017-18 rover's science station. It is meant to be modular, flexible, cross-platform, and usable by all subsystems, and anyone else. Some current library features include:
+Scarlet is a C# robotics library, originally designed for the Husky Robotics' [2017-18 rover](https://github.com/huskyroboticsteam/2017-18)'s science station. It is meant to be modular, flexible, cross-platform, and usable by all subsystems, and anyone else. Some current library features include:
 * [Packet building, interpreting, and networking (send/receive, connection management)](https://github.com/huskyroboticsteam/Scarlet/wiki/Networking)
 * Sensor and motor frameworks, and several sensor/motor implementations
 * Raspberry Pi and [BeagleBone Black](https://github.com/huskyroboticsteam/Scarlet/wiki/Hardware-IO:-BeagleBone-Black) hardware interfacing (GPIO, Interrupts, PWM, I2C, SPI, UART, CAN, ADC)
