@@ -20,7 +20,7 @@ As described [here](https://github.com/huskyroboticsteam/Scarlet/wiki/Hardware-I
 
 `BeagleBone.Initialize(SystemMode.DEFAULT, true);` for example.
 
-Then we will need to set the pins for the SPI bus, check out [this chart](#) (TODO: Link) for help choosing pins. For example, we will use pins P9_21 for MISO, P9_22 as clock, and no pin (`BBBPin.NONE`) for MOSI.
+Then we will need to set the pins for the SPI bus, check out [this chart](https://github.com/huskyroboticsteam/Scarlet/wiki/Pin-Diagrams#beaglebone-black) for help choosing pins. For example, we will use pins P9_21 for MISO, P9_22 as clock, and no pin (`BBBPin.NONE`) for MOSI.
 
 _It is important that these pins come from the same bus._
 
