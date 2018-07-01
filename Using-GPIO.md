@@ -63,3 +63,49 @@ Thread.Sleep(1000);
 Output.SetOutput(true);
 ```
 > This will read the state of the input and print it to the log, then turn off the output, wait a second, then turn it on.
+
+If you'd like to receive interrupt events, you can write a receiver method, and the event handler addition as such:
+(Since we know that the BeagleBone Black's onboard GPIO system, `DigitalInBBB` is guaranteed to support `IInterruptSource`, we don't need to do any checking here, but it would be good practice.
+```C#
+public void MyIntHandler(object Sender, InputInterrupt Event)
+{
+    // Do something with the interrupt
+}
+
+((IInterruptSource)Input).RegisterInterruptHandler(MyIntHandler, InterruptType.ANY_EDGE);
+```
+
+---
+### Usage on Raspberry Pi
+
+Unlike the BeagleBone Black, preparing to use a GPIO pin is quite simple on the RPi. You can simply contruct the objects, as below.
+
+```C#
+IDigitalOut Output = new DigitalOutPi(13);
+IDigitalIn Input = new DigitalInPi(15);
+```
+
+And then we can use them:
+```C#
+Log.Output(Log.Severity.DEBUG, Log.Source.HARDWAREIO, Input.GetInput().ToString());
+
+Output.SetOutput(false);
+Thread.Sleep(1000);
+Output.SetOutput(true);
+```
+> This will read the state of the input and print it to the log, then turn off the output, wait a second, then turn it on.
+
+If you'd like to receive interrupt events, you can write a receiver method, and the event handler addition as such:
+(Since we know that the Raspberr Pi's onboard GPIO system, `DigitalInPi` is guaranteed to support `IInterruptSource`, we don't need to do any checking here, but it would be good practice.
+```C#
+public void MyIntHandler(object Sender, InputInterrupt Event)
+{
+    // Do something with the interrupt
+}
+
+((IInterruptSource)Input).RegisterInterruptHandler(MyIntHandler, InterruptType.ANY_EDGE);
+```
+
+---
+
+💡 You'll notice, that once the `IDigitalIn`/`IDigitalOut` objects are constructed, that the rest of the procedure is identical between the BeagleBone and RPi. This is how Scarlet's I/O systems are meant to work, and means that moving your code from one platform to the other is extremely simple. This is the same for the other types of I/O as well.
