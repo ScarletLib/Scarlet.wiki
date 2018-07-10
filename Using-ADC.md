@@ -38,7 +38,7 @@ Then, once the analogue system is ready, you can create the `IAnalogueIn` object
 IAnalogueIn Input = new AnalogueInBBB(BBBPin.P9_36);
 ```
 
-Now, we can use the inputs:
+Now, we can use the inputs. We'll take a reading as a voltage value, wait a bit, then take another reading, this time using the raw value to show the two different types of data.
 ```C#
 Log.Output(Log.Severity.DEBUG, Log.Source.HARDWAREIO, "ADC Input: " + Input.GetInput() + "V / " + Input.GetRange() + "V");
 Thread.Sleep(1000); // Wait 1 second (optional)
@@ -52,4 +52,3 @@ Here's some sample output:
 ```
 
 💡 Note that because the two readings were done independently, the actual values may not be equal.
-We'll take a reading as a voltage value, wait a bit, then take another reading, this time using the raw value to show the two different types of data.
