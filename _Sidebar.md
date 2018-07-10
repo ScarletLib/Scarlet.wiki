@@ -21,7 +21,7 @@ Developers: [CaiB](https://github.com/CaiB), [Baldstrom](https://github.com/Bald
 \- Pin Diagrams: [RPi](https://github.com/huskyroboticsteam/Scarlet/wiki/Pin-Diagrams#raspberry-pi) | [BBB](https://github.com/huskyroboticsteam/Scarlet/wiki/Pin-Diagrams#beaglebone-black)  
 \- GPIO: [Using](https://github.com/huskyroboticsteam/Scarlet/wiki/Using-GPIO) | [For Beginners](https://github.com/huskyroboticsteam/Scarlet/wiki/General-GPIO-Tutorial)  
 \- PWM: [Using](https://github.com/huskyroboticsteam/Scarlet/wiki/Using-PWM) | [For Beginners](https://github.com/huskyroboticsteam/Scarlet/wiki/General-PWM-Tutorial)  
-\- ADC: Using | For Beginners  
+\- ADC: [Using](https://github.com/huskyroboticsteam/Scarlet/wiki/Using-ADC) | For Beginners  
 \- I2C: [Using](https://github.com/huskyroboticsteam/Scarlet/wiki/Using-I2C) | [For Beginners](https://github.com/huskyroboticsteam/Scarlet/wiki/General-I2C-Tutorial)  
 \- SPI: [Using](https://github.com/huskyroboticsteam/Scarlet/wiki/Using-SPI) | [For Beginners](https://github.com/huskyroboticsteam/Scarlet/wiki/General-SPI-Tutorial)  
 \- UART: Using | For Beginners  
