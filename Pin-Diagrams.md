@@ -1,9 +1,10 @@
 ## BeagleBone Black
-### P8 Header
-[[images/BBB-Pinout-P8.PNG]]
 
 ### P9 Header
 [[images/BBB-Pinout-P9.PNG]]
+
+### P8 Header
+[[images/BBB-Pinout-P8.PNG]]
 
 ### Mode
 In order to use a non-default system mode, you both need to change the mode during initialization, and you will also need to change the hardware configuration. This is done by editing `/boot/uEnv.txt`, and uncommenting the relevant lines, as below:
