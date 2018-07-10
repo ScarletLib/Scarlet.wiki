@@ -1,5 +1,20 @@
 Tip: Quickly find and jump to sensors from the [Supported Devices](https://github.com/huskyroboticsteam/Scarlet/wiki/Supported-Devices) page.
 
+## ISensor Interface
+All sensors use the `ISensor` interface. This requires some functionality common to all sensors.
+
+Here are the methods provided:
+- `bool Test()`
+  - Checks if the sensor is working correctly. The implementation depends on the specific sensor. If there is no way to test the sensor accurately, or it is not implemented, this must return `true`. This method should never throw an exception.
+- `void UpdateState()`
+  - Updates the sensor. Specific actions depend on the sensor, but getting readings is very common. Make sure to call this every time you want to get a new reading from your sensor.
+- `DataUnit GetData()`
+  - Gets sensor information in a [DataLog](https://github.com/huskyroboticsteam/Scarlet/wiki/DataLog)-compatible format.
+- `string System` (Property)
+  - This is to be used by the user to associate a task to a sensor, to make it easier to tell multiple sensors apart. For example, "Ground Temperature", or "Front-Right Wheel".
+- `bool TraceLogging` (Property)
+  - See [Trace Logging](https://github.com/huskyroboticsteam/Scarlet/wiki/Logging#trace-logging).
+
 ## BME280
 [Implementation](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/BME280.cs) | [Datasheet](https://ae-bst.resource.bosch.com/media/_tech/media/datasheets/BST-BME280_DS001-12.pdf) | [Adafruit Breakout](https://www.adafruit.com/product/2652)
 
