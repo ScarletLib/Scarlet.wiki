@@ -35,7 +35,7 @@ BBBPinManager.AddMappingADC(BBBPin.P9_36);
 
 Then, once the analogue system is ready, you can create the `IAnalogueIn` objects:
 ```C#
-IAnalogueIn MyInput = new AnalogueInBBB(BBBPin.P9_36);
+IAnalogueIn Input = new AnalogueInBBB(BBBPin.P9_36);
 ```
 
 Now, we can use the inputs:
