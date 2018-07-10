@@ -164,6 +164,7 @@ Like any sensor, the LS7366R outputs DataUnit objects using `GetData()`. Here is
 
 ---
 ## MAX31855
+[Implementation](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/MAX31855.cs) | [Datasheet](https://datasheets.maximintegrated.com/en/ds/MAX31855.pdf) | [Adafruit Breakout](https://www.adafruit.com/product/269)  
 Documentation to be added.
 
 ### DataUnit
@@ -177,6 +178,7 @@ Like any sensor, the MAX31855 outputs DataUnit objects using `GetData()`. Here i
 
 ---
 ## MPU6050
+[Implementation](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/MPU6050.cs) | [Datasheet](https://www.invensense.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf) | [Sparkfun Breakout](https://www.sparkfun.com/products/11028)  
 Documentation to be added.
 
 ### DataUnit
@@ -192,6 +194,7 @@ Like any sensor, the MPU6050 outputs DataUnit objects using `GetData()`. Here is
 `"GyroZ"` | `double` | Z-direction gyroscope reading
 ---
 ## MQ135
+[Implementation](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/MQ135.cs) | [Datasheet](https://www.olimex.com/Products/Components/Sensors/SNS-MQ135/resources/SNS-MQ135.pdf)  
 Documentation to be added.
 
 ### DataUnit
@@ -203,6 +206,7 @@ Like any sensor, the MQ135 outputs DataUnit objects using `GetData()`. Here is t
 
 ---
 ## MTK3339
+[Implementation](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/MTK3339.cs) | [Datasheet](https://cdn-shop.adafruit.com/datasheets/GlobalTop-FGPMMOPA6H-Datasheet-V0A.pdf)  
 Documentation to be added.
 
 ### DataUnit
@@ -216,6 +220,7 @@ Like any sensor, the MTK3339 outputs DataUnit objects using `GetData()`. Here is
 
 ---
 ## VEML6070
+[Implementation](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/VEML6070.cs) | [Datasheet](http://www.vishay.com/docs/84277/veml6070.pdf) | [Adafruit Breakout](https://www.adafruit.com/product/2899)  
 Documentation to be added.
 
 ### DataUnit
@@ -227,6 +232,7 @@ Like any sensor, the VEML6070 outputs DataUnit objects using `GetData()`. Here i
 
 ---
 ## VH400
+[Implementation](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/VH400.cs) | [Info Page](http://vegetronix.com/Products/VH400/)  
 Documentation to be added.
 
 ### DataUnit
