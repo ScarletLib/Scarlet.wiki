@@ -26,12 +26,12 @@ Probably other platforms that can run .NET or Mono
 [BNO055](https://github.com/huskyroboticsteam/Scarlet/wiki/Sensors#bno055) | Absolute Orientation | Partially Supported | I2C | [Datasheet Link](https://ae-bst.resource.bosch.com/media/_tech/media/datasheets/BST_BNO055_DS000_14.pdf)
 [INA226](https://github.com/huskyroboticsteam/Scarlet/wiki/Sensors#ina226) | DC Current Sensor | Fully Supported | I2C | [Datasheet Link](http://www.ti.com/lit/ds/symlink/ina226.pdf)
 [LS7366R](https://github.com/huskyroboticsteam/Scarlet/wiki/Sensors#ls7366r) | Encoder Counter | Beta | SPI | [Datasheet Link](https://cdn.usdigital.com/assets/general/LS7366R.pdf)
-[MAX31855](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/MAX31855.cs) | Thermocouple Interface | Fully Supported | SPI | [Datasheet Link](https://datasheets.maximintegrated.com/en/ds/MAX31855.pdf)
-[MPU6050](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/MPU6050.cs) | Accelerometer, Gyroscope | Untested | I2C | [Datasheet Link](https://www.invensense.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf)
-[MQ135](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/MQ135.cs) | Air Pollution | Partially Supported | Analogue | [Datasheet Link](https://www.olimex.com/Products/Components/Sensors/SNS-MQ135/resources/SNS-MQ135.pdf)
-[MTK3339](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/MTK3339.cs) | GPS Receiver | Minimally Supported | UART | [Datasheet Link](https://cdn-shop.adafruit.com/datasheets/GlobalTop-FGPMMOPA6H-Datasheet-V0A.pdf)
-[VEML6070](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/VEML6070.cs) | UV-A Light | Fully Supported | I2C | [Datasheet Link](http://www.vishay.com/docs/84277/veml6070.pdf)
-[VH400](https://github.com/huskyroboticsteam/Scarlet/blob/master/Components/Sensors/VH400.cs) | Soil Moisture | Fully Supported | Analogue | [Info Page](http://vegetronix.com/Products/VH400/)
+[MAX31855](https://github.com/huskyroboticsteam/Scarlet/wiki/Sensors#max31855) | Thermocouple Interface | Fully Supported | SPI | [Datasheet Link](https://datasheets.maximintegrated.com/en/ds/MAX31855.pdf)
+[MPU6050](https://github.com/huskyroboticsteam/Scarlet/wiki/Sensors#mpu6050) | Accelerometer, Gyroscope | Untested | I2C | [Datasheet Link](https://www.invensense.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf)
+[MQ135](https://github.com/huskyroboticsteam/Scarlet/wiki/Sensors#mq135) | Air Pollution | Partially Supported | Analogue | [Datasheet Link](https://www.olimex.com/Products/Components/Sensors/SNS-MQ135/resources/SNS-MQ135.pdf)
+[MTK3339](https://github.com/huskyroboticsteam/Scarlet/wiki/Sensors#mtk3339) | GPS Receiver | Minimally Supported | UART | [Datasheet Link](https://cdn-shop.adafruit.com/datasheets/GlobalTop-FGPMMOPA6H-Datasheet-V0A.pdf)
+[VEML6070](https://github.com/huskyroboticsteam/Scarlet/wiki/Sensors#veml6070) | UV-A Light | Fully Supported | I2C | [Datasheet Link](http://www.vishay.com/docs/84277/veml6070.pdf)
+[VH400](https://github.com/huskyroboticsteam/Scarlet/wiki/Sensors#vh400) | Soil Moisture | Fully Supported | Analogue | [Info Page](http://vegetronix.com/Products/VH400/)
 
 **Inputs:**
 
