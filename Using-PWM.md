@@ -1,6 +1,6 @@
 **Unfamiliar with PWM? We have a whole [guide](https://github.com/huskyroboticsteam/Scarlet/wiki/General-PWM-Tutorial) on it!**
 
-Scarlet supports PWM usage on the Beaglebone Black (but not the Raspberry Pi yet), but all PWM outputs have the same core methods as required by the Scarlet.IO.IPWMOutput interface (shown below).
+Scarlet supports PWM usage on the Beaglebone Black (but not the Raspberry Pi yet), but all PWM outputs have the same core methods as required by the `Scarlet.IO.IPWMOutput` interface (shown below).
 
 ### IPWMOutput Interface Methods:
 * `void SetFrequency(float Frequency)`
@@ -10,14 +10,14 @@ Scarlet supports PWM usage on the Beaglebone Black (but not the Raspberry Pi yet
 * `void SetDelay(float ClockDelay)`
   * Sets the delay of the output signal. This can be useful if multiple signals are expected to time-correlate in a certain way. Not all platforms/outputs support this, and those that don't will mention it in their method comment, and simply ignore this. Input is expected to be between 0.0 and 1.0, as a percentage of the clock cycle.
 * `void SetEnabled(bool Enable)`
-  * Whether the PWM output is currently active Think of this like a hardware switch on the output, when disabled then enabled, state (frequency, duty cycle, etc) is kept.
+  * Whether the PWM output is currently active. Think of this like a hardware switch on the output, when disabled then enabled, state (frequency, duty cycle, etc) is kept.
 * `void Dispose()`
   * Cleans up resources for others' use.
 
 ---
 
 ## Usage on BeagleBone Black
-⚠️ Note the limitations of the PWM system explained at the bottom of the [BBB Pin Diagram](https://github.com/huskyroboticsteam/Scarlet/wiki/Pin-Diagrams#pwm). This will likely govern how you connect and operate your PWM devices on the BBB.
+⚠️ Note the limitations of the PWM system explained at the bottom of the [BBB Pin Diagram](https://github.com/huskyroboticsteam/Scarlet/wiki/Pin-Diagrams#pwm). This will likely govern how you connect and operate your PWM-accepting devices on the BBB.
 
 To begin, add a device tree mapping addition call with your other similar lines:
 ```C#
