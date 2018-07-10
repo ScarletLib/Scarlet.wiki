@@ -41,7 +41,7 @@ IAnalogueIn Input = new AnalogueInBBB(BBBPin.P9_36);
 Now, we can use the inputs:
 ```C#
 Log.Output(Log.Severity.DEBUG, Log.Source.HARDWAREIO, "ADC Input: " + Input.GetInput() + "V / " + Input.GetRange() + "V");
-Thread.Sleep(1000); // Wait 1 second
+Thread.Sleep(1000); // Wait 1 second (optional)
 Log.Output(Log.Severity.DEBUG, Log.Source.HARDWAREIO, "ADC Input (Raw): " + Input.GetRawInput() + " / " + Input.GetRawRange());
 ```
 
