@@ -47,7 +47,6 @@ Log.Output(Log.Severity.DEBUG, Log.Source.HARDWAREIO, "ADC Input (Raw): " + Inpu
 
 Here's some sample output:
 ```
-Here's some example output:
 [DBG] ADC Input: 1.79956043956044V / 1.8V
 [DBG] ADC Input (Raw): 4093 / 4096
 ```
