@@ -1,4 +1,4 @@
-[[https://raw.githubusercontent.com/huskyroboticsteam/Scarlet/master/_Logo/ScarletLogo.png|alt=Logo|height=128px]]
+[[https://raw.githubusercontent.com/huskyroboticsteam/Scarlet/master/_Logo/ScarletLogo-Text.png|alt=Logo|height=128px]]
 
 **Quick Links:**  
 [NuGet](https://www.nuget.org/packages/HuskyRobotics.Scarlet/)  
