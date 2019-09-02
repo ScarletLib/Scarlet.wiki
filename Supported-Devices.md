@@ -34,7 +34,7 @@ Scarlet supports a wide variety of devices and hardware, and is continually expa
 [MTK3339](https://github.com/ScarletLib/Scarlet/wiki/Sensors#mtk3339) | GPS Receiver | Minimally Supported | UART | [Datasheet Link](https://cdn-shop.adafruit.com/datasheets/GlobalTop-FGPMMOPA6H-Datasheet-V0A.pdf)
 [VEML6070](https://github.com/ScarletLib/Scarlet/wiki/Sensors#veml6070) | UV-A Light | Fully Supported | I2C | [Datasheet Link](http://www.vishay.com/docs/84277/veml6070.pdf)
 [VH400](https://github.com/ScarletLib/Scarlet/wiki/Sensors#vh400) | Soil Moisture | Fully Supported | Analogue | [Info Page](http://vegetronix.com/Products/VH400/)
-[VL53L0X](https://github.com/ScarletLib/Scarlet/wiki/Sensors#vl53l0x) | Distance (Laser-Based) | Partially Supported | I2C | [Datasheet](https://www.st.com/resource/en/datasheet/vl53l0x.pdf)
+[VL53L0X](https://github.com/ScarletLib/Scarlet/wiki/Sensors#vl53l0x) | Distance (Laser-Based) | Partially Supported | I2C | [Datasheet Link](https://www.st.com/resource/en/datasheet/vl53l0x.pdf)
 
 **Inputs:**
 
@@ -49,6 +49,12 @@ Scarlet supports a wide variety of devices and hardware, and is continually expa
 [LTC6992](https://github.com/ScarletLib/Scarlet/blob/master/Components/Outputs/LTC6992.cs) | PWM | Fully Supported | Analogue | 3.81Hz-1MHz, Resolution set by DAC, [Datasheet Link](https://www.analog.com/media/en/technical-documentation/data-sheets/69921234fc.pdf)
 [MAX5713-5715](https://github.com/ScarletLib/Scarlet/blob/master/Components/Outputs/MAX571x.cs) | Analogue (DAC) | Fully Supported | SPI | 8-12 bit, 4 channel, internal reference [Datasheet Link](https://datasheets.maximintegrated.com/en/ds/MAX5713-MAX5715.pdf)
 [PCA9685](https://github.com/ScarletLib/Scarlet/blob/master/Components/Outputs/PCA9685.cs) | PWM | Partially Supported | I2C | 24-1526Hz, 16 channel, 12 bit, [Datasheet Link](https://www.nxp.com/docs/en/data-sheet/PCA9685.pdf)
+
+**Interfaces:** (Bidirectional)
+
+| Name | Type | Status* | Interfaces | Specs |
+|---|---|---|---|---|
+[PCA9535E](https://github.com/ScarletLib/Scarlet/blob/master/Components/Interfaces/PCA9535E.cs) | Digital I/O | Fully Supported | I2C | 16 channel, individually configurable I/O, interrupts, [Datasheet Link](https://www.onsemi.com/pub/Collateral/PCA9535E-D.PDF)
 
 **Generic Devices:**
 
