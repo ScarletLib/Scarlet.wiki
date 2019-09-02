@@ -13,3 +13,32 @@ And this diagram shows how the components are used and connected in software:
 [[images/ComplexIO-SW.PNG]]
 
 One of the goals of Scarlet's I/O system is that the software mimics the hardware, as you can see by the similarities above. This means software developers can get back to writing the code that actually makes a system operate, rather than worrying about how to implement and talk to hardware. All you need is a specification of how the hardware is connected, then simply replicate that structure in software to make it work. Not to mention, like all other Scarlet I/O, it is trivial to port to other platforms like the BeagleBone Black.
+
+Here's the code that makes this work, you'll notice a pattern similar to the above diagrams:
+```C#
+// Basic I/O
+II2CBus I2C = new I2CBusPi();
+ISPIBus SPI = new SPIBusPi(0);
+
+// I/O Expander
+PCA9535E IOExpander = new PCA9535E(I2C, 0x27);
+IOExpander.SetChannelMode(4, true); // Setting to output mode.
+IDigitalOut CS_DAC = IOExpander.Outputs[4];
+CS_DAC.SetOutput(true);
+
+// DAC 
+MAX571x DAC = new MAX571x(SPI, CS_DAC, MAX571x.Resolution.BitCount12, MAX571x.VoltageReferenceMode.Reference2V500);
+IAnalogueOut DACOut = DAC.Outputs[0];
+
+// Resistor Divider
+AnalogueOutTransform ResistorDiv = new AnalogueOutTransform(DACOut, (range => range / 2.5), (val => val * 2.5));
+
+// Analogue-to-PWM
+LTC6992 PWMOut = new LTC6992(ResistorDiv);
+
+// Motor Controller
+IDigitalOut MotorDir = IOExpander.Outputs[8];
+PololuHPMDG2 MotorCtrl = new PololuHPMDG2(PWMOut, MotorDir, 0.99F);
+MotorCtrl.SetEnabled(Enable);
+MotorCtrl.SetSpeed(0.2F);
+```
